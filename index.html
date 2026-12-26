@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shubham & Pratiksha | Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #fcf8f2;
+      --blush: #f6e7e4;
+      --maroon: #6e1c2b;
+      --gold: #c6a15b;
+      --gold-dark: #9f7c3c;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--ivory);
+      color: #3a2327;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .serif {
+      font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+    }
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .hero-zoom {
+      animation: slowZoom 18s ease-in-out infinite;
+    }
+    .arch-frame {
+      border-radius: 9999px 9999px 18px 18px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 35px rgba(110, 28, 43, 0.14);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(198, 161, 91, 0.35);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    #cover {
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #cover.hidden-cover {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#fcf8f2] antialiased">
+
+  <!-- Background Wedding Audio -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="song.mpeg" type="audio/mpeg">
+  </audio>
+
+  <!-- Cover Screen -->
+  <div id="cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#6e1c2b] text-[#fcf8f2] px-6 text-center">
+    <div class="border border-[#c6a15b]/60 rounded-t-full rounded-b-2xl px-8 py-14 max-w-sm w-full bg-[#5a1522]/60 shadow-2xl">
+      <p class="text-xs uppercase tracking-[0.25em] text-[#e8d2a6] mb-3" data-i18n="cover_tag">Wedding Invitation</p>
+      <p class="serif text-5xl font-bold tracking-wide text-[#f6e7e4] mb-1">Shubham</p>
+      <p class="serif italic text-2xl text-[#c6a15b] my-1">&amp;</p>
+      <p class="serif text-5xl font-bold tracking-wide text-[#f6e7e4] mb-6">Pratiksha</p>
+      <div class="h-px w-24 bg-[#c6a15b]/60 mx-auto mb-5"></div>
+      <p class="text-sm text-[#f6e7e4]/90 mb-8" data-i18n="cover_date">29 January 2027 • Dhule</p>
+      <button onclick="openInvite()" class="w-full py-3.5 px-6 rounded-full bg-[#c6a15b] text-[#3a1219] font-semibold tracking-wide shadow-lg active:scale-95 transition">
+        <span data-i18n="open_btn">Open Invitation</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Container -->
+  <main class="max-w-md mx-auto min-h-screen bg-[#fcf8f2] shadow-2xl relative pb-24">
+
+    <!-- Language Toggle -->
+    <div class="sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-[#fcf8f2]/90 backdrop-blur-md border-b border-[#c6a15b]/25">
+      <span class="serif font-semibold text-lg text-[#6e1c2b]">S &amp; P</span>
+      <div class="flex rounded-full border border-[#c6a15b]/60 overflow-hidden text-xs font-medium">
+        <button id="btn-en" onclick="setLang('en')" class="px-3 py-1 bg-[#6e1c2b] text-white transition">EN</button>
+        <button id="btn-mr" onclick="setLang('mr')" class="px-3 py-1 bg-transparent text-[#6e1c2b] transition">मराठी</button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative px-5 pt-8 pb-10 text-center overflow-hidden">
+      <p class="text-xs uppercase tracking-[0.22em] text-[#9f7c3c] font-semibold mb-2" data-i18n="ganesh">|| Shree Ganeshay Namah ||</p>
+      <p class="text-xs text-[#6e1c2b]/80 mb-5" data-i18n="hero_sub">Together with their families</p>
+
+      <!-- Gold Arch Frame with Background Photo -->
+      <div class="relative mx-auto w-72 h-96 arch-frame overflow-hidden bg-[#f6e7e4] flex items-center justify-center">
+        <img id="hero-bg-img" src="1000021450.jpeg" alt="Shubham & Pratiksha" onerror="this.style.opacity='0'" class="absolute inset-0 w-full h-full object-cover blur-[2px] brightness-75 hero-zoom transition-opacity duration-500" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#3b0e16]/85 via-[#3b0e16]/35 to-[#3b0e16]/25"></div>
+        <div class="relative z-10 px-4 text-[#fcf8f2]">
+          <h1 class="serif text-5xl font-bold leading-tight drop-shadow-md">Shubham</h1>
+          <p class="serif italic text-3xl text-[#e8c682] my-1">&amp;</p>
+          <h1 class="serif text-5xl font-bold leading-tight drop-shadow-md">Pratiksha</h1>
+          <div class="h-px w-16 bg-[#c6a15b] mx-auto my-4"></div>
+          <p class="text-xs tracking-[0.18em] uppercase text-[#f6e7e4]" data-i18n="hero_date">29 January 2027</p>
+          <p class="text-xs text-[#e8d2a6] mt-1" data-i18n="pheras_time">Pheras at 12:17 PM</p>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="mt-8 grid grid-cols-4 gap-2 px-1">
+        <div class="glass-card rounded-xl py-3">
+          <div id="cd-days" class="serif text-2xl font-bold text-[#6e1c2b]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#9f7c3c]" data-i18n="days">Days</div>
+        </div>
+        <div class="glass-card rounded-xl py-3">
+          <div id="cd-hours" class="serif text-2xl font-bold text-[#6e1c2b]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#9f7c3c]" data-i18n="hours">Hours</div>
+        </div>
+        <div class="glass-card rounded-xl py-3">
+          <div id="cd-mins" class="serif text-2xl font-bold text-[#6e1c2b]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#9f7c3c]" data-i18n="mins">Mins</div>
+        </div>
+        <div class="glass-card rounded-xl py-3">
+          <div id="cd-secs" class="serif text-2xl font-bold text-[#6e1c2b]">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-[#9f7c3c]" data-i18n="secs">Secs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple & Family -->
+    <section class="px-5 py-8 bg-[#f6e7e4]/55 border-y border-[#c6a15b]/25 text-center">
+      <h2 class="serif text-3xl font-bold text-[#6e1c2b] mb-5" data-i18n="couple_title">The Couple</h2>
+      <div class="space-y-4">
+        <div class="glass-card rounded-2xl p-4">
+          <p class="serif text-2xl font-bold text-[#6e1c2b]">Shubham</p>
+          <p class="text-xs text-[#6e1c2b]/80 mt-1" data-i18n="groom_parents">Son of Mr. Bhikan &amp; Mrs. Manisha Shinkar</p>
+        </div>
+        <div class="serif text-xl italic text-[#9f7c3c]">&amp;</div>
+        <div class="glass-card rounded-2xl p-4">
+          <p class="serif text-2xl font-bold text-[#6e1c2b]">Pratiksha</p>
+          <p class="text-xs text-[#6e1c2b]/80 mt-1" data-i18n="bride_parents">Daughter of Mr. Chhagan &amp; Mrs. Sunanda Yeole</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Functions / Schedule -->
+    <section class="px-5 py-10">
+      <div class="text-center mb-6">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[#9f7c3c] font-semibold" data-i18n="events_sub">Celebrations</p>
+        <h2 class="serif text-3xl font-bold text-[#6e1c2b]" data-i18n="events_title">Wedding Functions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-[#c6a15b]">
+          <div class="flex items-start justify-between">
+            <h3 class="serif text-2xl font-bold text-[#6e1c2b]" data-i18n="ev1_name">Dev Dipawali</h3>
+            <span class="text-[10px] px-2.5 py-1 rounded-full bg-[#f6e7e4] text-[#6e1c2b] font-semibold" data-i18n="ev1_dress">Traditional</span>
+          </div>
+          <p class="text-xs text-[#3a2327]/85 mt-2">📅 <span data-i18n="ev1_date">28/01/2027, Thursday</span></p>
+          <p class="text-xs text-[#3a2327]/85 mt-1">⏰ <span data-i18n="ev1_time">11:30 AM</span></p>
+          <p class="text-xs text-[#3a2327]/85 mt-1">📍 <span data-i18n="ev1_place">Home</span></p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-700">
+          <div class="flex items-start justify-between">
+            <h3 class="serif text-2xl font-bold text-[#6e1c2b]" data-i18n="ev2_name">Mehendi</h3>
+            <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold" data-i18n="ev2_dress">Wear Green</span>
+          </div>
+          <p class="text-xs text-[#3a2327]/85 mt-2">📅 <span data-i18n="ev2_date">28/01/2027, Thursday</span></p>
+          <p class="text-xs text-[#3a2327]/85 mt-1">⏰ <span data-i18n="ev2_time">7:00 PM</span></p>
+          <p class="text-xs text-[#3a2327]/85 mt-1">📍 <span data-i18n="ev2_place">Home</span></p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-500">
+          <div class="flex items-start justify-between">
+            <h3 class="serif text-2xl font-bold text-[#6e1c2b]" data-i18n="ev3_name">Haldi</h3>
+            <span class="text-[10px] px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold" data-i18n="ev3_dress">Wear Yellow</span>
+          </div>
+          <p class="text-xs text-[#3a2327]/85 mt-2">📅 <span data-i18n="ev3_date">29/01/2027, Friday</span></p>
+          <p class="text-xs text-[#3a2327]/85 mt-1">⏰ <span data-i18n="ev3_time">10:00 AM</span></p>
+          <p class="text-xs text-[#3a2327]/85 mt-1">📍 <span data-i18n="ev3_place">Wedding Location</span></p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-[#6e1c2b]">
+          <div class="flex items-start justify-between">
+            <h3 class="serif text-2xl font-bold text-[#6e1c2b]" data-i18n="ev4_name">Baraat &amp; Pheras</h3>
+            <span class="text-[10px] px-2.5 py-1 rounded-full bg-[#6e1c2b]/10 text-[#6e1c2b] font-semibold" data-i18n="ev4_dress">Festive</span>
+          </div>
+          <p class="text-xs text-[#3a2327]/85 mt-2">📅 <span data-i18n="ev4_date">29/01/2027, Friday</span></p>
+          <p class="text-xs text-[#3a2327]/85 mt-1">⏰ <span data-i18n="ev4_time">Pheras 12:17 PM • Baraat 12:30 PM</span></p>
+          <p class="text-xs text-[#3a2327]/85 mt-1">📍 <span data-i18n="ev4_place">Shivratna Lawns Marriage Hall, Dhule</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue Section -->
+    <section class="px-5 py-8 bg-[#f6e7e4]/55 border-y border-[#c6a15b]/25 text-center">
+      <p class="text-[11px] uppercase tracking-[0.22em] text-[#9f7c3c] font-semibold" data-i18n="venue_sub">Where to Celebrate</p>
+      <h2 class="serif text-3xl font-bold text-[#6e1c2b] mb-3" data-i18n="venue_title">Wedding Venue</h2>
+      <p class="text-sm font-semibold text-[#3a2327]">Shivratna Lawns Marriage Hall</p>
+      <p class="text-xs text-[#3a2327]/80 mt-1 px-4" data-i18n="venue_addr">Infront of Sanjay Polytechnic College, Dhule</p>
+      <div class="mt-5 flex gap-2 justify-center">
+        <a href="https://maps.app.goo.gl/i2FhMozuFodXAMGm7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#6e1c2b] text-white text-xs font-semibold shadow-md active:scale-95 transition">
+          <span>📍</span> <span data-i18n="open_maps">Open in Google Maps</span>
+        </a>
+        <button onclick="downloadICS()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#6e1c2b] text-[#6e1c2b] text-xs font-semibold active:scale-95 transition">
+          <span>📅</span> <span data-i18n="save_date">Save Date</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Our Story / Captured Moments Carousel -->
+    <section class="px-5 py-10">
+      <div class="text-center mb-4">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[#9f7c3c] font-semibold" data-i18n="story_sub">Captured Moments</p>
+        <h2 class="serif text-3xl font-bold text-[#6e1c2b]" data-i18n="story_title">Our Story</h2>
+      </div>
+
+      <!-- Direct Phone Photo Uploader -->
+      <div class="text-center mb-5">
+        <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#c6a15b]/20 border border-[#c6a15b] text-[#6e1c2b] text-xs font-semibold cursor-pointer active:scale-95 transition">
+          <span>📷</span> <span data-i18n="upload_btn">Add Photos from Phone (Max 3)</span>
+          <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" />
+        </label>
+      </div>
+
+      <div class="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2">
+        <div class="snap-center shrink-0 w-[85%] glass-card rounded-2xl overflow-hidden shadow-md">
+          <div class="h-64 bg-[#f6e7e4] relative flex items-center justify-center">
+            <img id="slide-img-1" src="1000021450.jpeg" alt="Photo 1" class="w-full h-full object-cover" />
+          </div>
+          <p class="p-3 text-center text-xs text-[#6e1c2b] font-medium" data-i18n="cap1">The moment we said Yes ♥</p>
+        </div>
+
+        <div class="snap-center shrink-0 w-[85%] glass-card rounded-2xl overflow-hidden shadow-md">
+          <div class="h-64 bg-[#f6e7e4] relative flex items-center justify-center">
+            <img id="slide-img-2" src="1000021452.jpeg" alt="Photo 2" class="w-full h-full object-cover" />
+          </div>
+          <p class="p-3 text-center text-xs text-[#6e1c2b] font-medium" data-i18n="cap2">Celebrating togetherness ✨</p>
+        </div>
+
+        <div class="snap-center shrink-0 w-[85%] glass-card rounded-2xl overflow-hidden shadow-md">
+          <div class="h-64 bg-[#f6e7e4] relative flex items-center justify-center">
+            <img id="slide-img-3" src="1000021453.jpeg" alt="Photo 3" class="w-full h-full object-cover" />
+          </div>
+          <p class="p-3 text-center text-xs text-[#6e1c2b] font-medium" data-i18n="cap3">Blessed by our loving families 🙏</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Footer -->
+    <footer class="px-6 py-10 text-center bg-[#6e1c2b] text-[#fcf8f2] rounded-t-3xl">
+      <p class="serif italic text-2xl text-[#e8c682] mb-2" data-i18n="closing">With love, the Shinkar &amp; Yeole families</p>
+      <p class="text-xs text-[#f6e7e4]/80" data-i18n="footer_sub">We look forward to celebrating with you!</p>
+    </footer>
+
+    <!-- Floating Music Play/Pause Button -->
+    <button id="music-btn" onclick="toggleMusic()" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#6e1c2b] text-[#fcf8f2] border border-[#c6a15b] shadow-xl text-xs font-semibold active:scale-95 transition">
+      <span id="music-icon">🔇</span> <span id="music-text" data-i18n="play_song">Play Song</span>
+    </button>
+  </main>
+
+  <script>
+    const bgMusic = document.getElementById('bg-music');
+    let isPlaying = false;
+
+    function openInvite() {
+      document.getElementById('cover').classList.add('hidden-cover');
+      // Soft fade-in audio play on user interaction
+      bgMusic.volume = 0;
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        updateMusicUI();
+        let vol = 0;
+        const fadeIn = setInterval(() => {
+          if (vol < 0.85) {
+            vol += 0.05;
+            bgMusic.volume = Math.min(vol, 0.85);
+          } else {
+            clearInterval(fadeIn);
+          }
+        }, 150);
+      }).catch(() => {
+        isPlaying = false;
+        updateMusicUI();
+      });
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+      } else {
+        bgMusic.play();
+        isPlaying = true;
+      }
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      document.getElementById('music-icon').innerText = isPlaying ? '🎵' : '🔇';
+      const lang = document.getElementById('btn-mr').classList.contains('bg-[#6e1c2b]') ? 'mr' : 'en';
+      document.getElementById('music-text').innerText = isPlaying
+        ? (lang === 'mr' ? 'गाणे थांबवा' : 'Pause Song')
+        : (lang === 'mr' ? 'गाणे ऐका' : 'Play Song');
+    }
+
+    // Countdown to 29 Jan 2027, 12:17 PM IST
+    const targetDate = new Date('2027-01-29T12:17:00+05:30').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').innerText = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').innerText = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').innerText = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').innerText = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Direct Photo Upload Handler
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files).slice(0, 3);
+      files.forEach((file, index) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const src = e.target.result;
+          const slideImg = document.getElementById(`slide-img-${index + 1}`);
+          if (slideImg) slideImg.src = src;
+          if (index === 0) {
+            const heroImg = document.getElementById('hero-bg-img');
+            heroImg.src = src;
+            heroImg.style.opacity = '1';
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Download .ics Save the Date
+    function downloadICS() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'DTSTART:20270129T064700Z',
+        'DTEND:20270129T113000Z',
+        'SUMMARY:Shubham & Pratiksha Wedding',
+        'LOCATION:Shivratna Lawns Marriage Hall, Infront of Sanjay Polytechnic College, Dhule',
+        'DESCRIPTION:Wedding Pheras at 12:17 PM. With love, Shinkar & Yeole families.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\n');
+      const blob = new Blob([ics], { type: 'text/calendar' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'shubham-pratiksha-wedding.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Bilingual Support (EN / MR)
+    const translations = {
+      en: {
+        cover_tag: "Wedding Invitation",
+        cover_date: "29 January 2027 • Dhule",
+        open_btn: "Open Invitation",
+        ganesh: "|| Shree Ganeshay Namah ||",
+        hero_sub: "Together with their families",
+        hero_date: "29 January 2027",
+        pheras_time: "Pheras at 12:17 PM",
+        days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
+        couple_title: "The Couple",
+        groom_parents: "Son of Mr. Bhikan & Mrs. Manisha Shinkar",
+        bride_parents: "Daughter of Mr. Chhagan & Mrs. Sunanda Yeole",
+        events_sub: "Celebrations",
+        events_title: "Wedding Functions",
+        ev1_name: "Dev Dipawali", ev1_dress: "Traditional", ev1_date: "28/01/2027, Thursday", ev1_time: "11:30 AM", ev1_place: "Home",
+        ev2_name: "Mehendi", ev2_dress: "Wear Green", ev2_date: "28/01/2027, Thursday", ev2_time: "7:00 PM", ev2_place: "Home",
+        ev3_name: "Haldi", ev3_dress: "Wear Yellow", ev3_date: "29/01/2027, Friday", ev3_time: "10:00 AM", ev3_place: "Wedding Location",
+        ev4_name: "Baraat & Pheras", ev4_dress: "Festive", ev4_date: "29/01/2027, Friday", ev4_time: "Pheras 12:17 PM • Baraat 12:30 PM", ev4_place: "Shivratna Lawns Marriage Hall, Dhule",
+        venue_sub: "Where to Celebrate", venue_title: "Wedding Venue",
+        venue_addr: "Infront of Sanjay Polytechnic College, Dhule",
+        open_maps: "Open in Google Maps", save_date: "Save Date",
+        story_sub: "Captured Moments", story_title: "Our Story",
+        upload_btn: "Add Photos from Phone (Max 3)",
+        cap1: "The moment we said Yes ♥",
+        cap2: "Celebrating togetherness ✨",
+        cap3: "Blessed by our loving families 🙏",
+        closing: "With love, the Shinkar & Yeole families",
+        footer_sub: "We look forward to celebrating with you!",
+        play_song: "Play Song"
+      },
+      mr: {
+        cover_tag: "शुभ विवाह निमंत्रण",
+        cover_date: "२९ जानेवारी २०२७ • धुळे",
+        open_btn: "निमंत्रण उघडा",
+        ganesh: "|| श्री गणेशाय नमः ||",
+        hero_sub: "परिवाराच्या वतीने सस्नेह निमंत्रण",
+        hero_date: "२९ जानेवारी २०२७",
+        pheras_time: "शुभ मुहूर्त: दुपारी १२:१७ वा.",
+        days: "दिवस", hours: "तास", mins: "मिनिटे", secs: "सेकंद",
+        couple_title: "वधू-वर",
+        groom_parents: "चि. शुभम (सुपुत्र: श्री. भिकन व सौ. मनीषा शिनकर)",
+        bride_parents: "चि. सौ. कां. प्रतीक्षा (सुकन्या: श्री. छगन व सौ. सुनंदा येवले)",
+        events_sub: "मंगल सोहळा",
+        events_title: "विवाह कार्यक्रम",
+        ev1_name: "देव दिवाळी", ev1_dress: "पारंपारिक", ev1_date: "२८/०१/२०२७, गुरुवार", ev1_time: "सकाळी ११:३० वा.", ev1_place: "निवासस्थान",
+        ev2_name: "मेंदी", ev2_dress: "हिरवा रंग", ev2_date: "२८/०१/२०२७, गुरुवार", ev2_time: "सायंकाळी ७:०० वा.", ev2_place: "निवासस्थान",
+        ev3_name: "हळदी समारंभ", ev3_dress: "पिवळा रंग", ev3_date: "२९/०१/२०२७, शुक्रवार", ev3_time: "सकाळी १०:०० वा.", ev3_place: "विवाह स्थळ",
+        ev4_name: "वरात आणि सप्तपदी", ev4_dress: "सणसमारंभाचे कपडे", ev4_date: "२९/०१/२०२७, शुक्रवार", ev4_time: "मुहूर्त १२:१७ वा. • वरात १२:३० वा.", ev4_place: "शिवरत्न लॉन्स मॅरेज हॉल, धुळे",
+        venue_sub: "विवाह स्थळ", venue_title: "ठिकाण",
+        venue_addr: "संजय पॉलिटेक्निक कॉलेज समोर, धुळे",
+        open_maps: "गुगल मॅप उघडा", save_date: "तारीख सेव्ह करा",
+        story_sub: "खास क्षण", story_title: "आमची गोष्ट",
+        upload_btn: "फोनमधून फोटो जोडा (कमाल ३)",
+        cap1: "आमचा खास क्षण ♥",
+        cap2: "आनंदाचे सोबती ✨",
+        cap3: "परिवाराचे आशीर्वाद 🙏",
+        closing: "आपले नम्र, शिनकर आणि येवले परिवार",
+        footer_sub: "आपली उपस्थिती हाच आमच्यासाठी मोठा आनंद आहे!",
+        play_song: "गाणे ऐका"
+      }
+    };
+
+    function setLang(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.innerText = translations[lang][key];
+      });
+      document.getElementById('btn-en').className = lang === 'en' ? 'px-3 py-1 bg-[#6e1c2b] text-white transition' : 'px-3 py-1 bg-transparent text-[#6e1c2b] transition';
+      document.getElementById('btn-mr').className = lang === 'mr' ? 'px-3 py-1 bg-[#6e1c2b] text-white transition' : 'px-3 py-1 bg-transparent text-[#6e1c2b] transition';
+      updateMusicUI();
+    }
+  </script>
+</body>
+</html>
